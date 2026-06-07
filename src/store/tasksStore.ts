@@ -232,7 +232,7 @@ export const useTasksStore = create<TasksState>()(
           }))
           const completed: Task = {
             id: uid("task"),
-            name: "磁头批次 W12A-04",
+            name: "Head Lot W12A-04",
             source: "folder",
             createdAt: now - 9_200_000,
             status: "completed",
@@ -256,7 +256,7 @@ export const useTasksStore = create<TasksState>()(
           }))
           const review: Task = {
             id: uid("task"),
-            name: "磁头批次 X11-17",
+            name: "Head Lot X11-17",
             source: "folder",
             createdAt: now - 720_000,
             status: "review",

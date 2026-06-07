@@ -1,18 +1,18 @@
 export function formatRelativeTime(ts: number): string {
   const diff = Date.now() - ts
   const sec = Math.round(diff / 1000)
-  if (sec < 60) return "刚刚"
+  if (sec < 60) return "just now"
   const min = Math.round(sec / 60)
-  if (min < 60) return `${min} 分钟前`
+  if (min < 60) return `${min} min ago`
   const hr = Math.round(min / 60)
-  if (hr < 24) return `${hr} 小时前`
+  if (hr < 24) return `${hr} hr ago`
   const day = Math.round(hr / 24)
-  return `${day} 天前`
+  return `${day} ${day === 1 ? "day" : "days"} ago`
 }
 
 export function formatDateTime(ts: number): string {
-  return new Date(ts).toLocaleString("zh-CN", {
-    month: "2-digit",
+  return new Date(ts).toLocaleString("en-US", {
+    month: "short",
     day: "2-digit",
     hour: "2-digit",
     minute: "2-digit",

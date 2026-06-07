@@ -94,7 +94,7 @@ export function MeasurementTable({
       <Table>
         <TableHeader>
           <TableRow className="bg-secondary/40 hover:bg-secondary/40">
-            <TableHead className="min-w-44">图片</TableHead>
+            <TableHead className="min-w-44">Image</TableHead>
             {METRICS.map((m) => (
               <TableHead key={m.key} className="text-right">
                 <Tooltip>
@@ -104,14 +104,14 @@ export function MeasurementTable({
                     </span>
                   </TooltipTrigger>
                   <TooltipContent>
-                    {m.label} · 规格 {m.min}-{m.max} {m.unit}
+                    {m.label} · spec {m.min}-{m.max} {m.unit}
                   </TooltipContent>
                 </Tooltip>
               </TableHead>
             ))}
-            <TableHead className="text-right">置信度</TableHead>
-            <TableHead className="text-center">状态</TableHead>
-            {editable ? <TableHead className="text-right">操作</TableHead> : null}
+            <TableHead className="text-right">Confidence</TableHead>
+            <TableHead className="text-center">Status</TableHead>
+            {editable ? <TableHead className="text-right">Actions</TableHead> : null}
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -131,7 +131,7 @@ export function MeasurementTable({
                         <TooltipTrigger asChild>
                           <TriangleAlertIcon className="size-3.5 shrink-0 text-amber-400" />
                         </TooltipTrigger>
-                        <TooltipContent>低置信度，建议人工复核</TooltipContent>
+                        <TooltipContent>Low confidence, manual review recommended</TooltipContent>
                       </Tooltip>
                     ) : null}
                     <span className="truncate font-mono text-sm">
@@ -171,14 +171,14 @@ export function MeasurementTable({
                       variant="outline"
                       className="border-emerald-500/40 bg-emerald-500/10 text-[10px] uppercase text-emerald-400"
                     >
-                      已确认
+                      Confirmed
                     </Badge>
                   ) : (
                     <Badge
                       variant="outline"
                       className="text-[10px] uppercase text-muted-foreground"
                     >
-                      待复核
+                      Pending
                     </Badge>
                   )}
                 </TableCell>
@@ -198,7 +198,7 @@ export function MeasurementTable({
                               <RotateCcwIcon className="size-4" />
                             </Button>
                           </TooltipTrigger>
-                          <TooltipContent>还原为模型预测值</TooltipContent>
+                          <TooltipContent>Reset to model prediction</TooltipContent>
                         </Tooltip>
                       ) : null}
                       <Button
@@ -208,7 +208,7 @@ export function MeasurementTable({
                         onClick={() => onToggleReviewed(row.id, !row.reviewed)}
                       >
                         <CheckIcon data-icon="inline-start" />
-                        {row.reviewed ? "撤销" : "确认"}
+                        {row.reviewed ? "Undo" : "Confirm"}
                       </Button>
                     </div>
                   </TableCell>

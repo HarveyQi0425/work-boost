@@ -25,7 +25,7 @@ import {
 import { useTasksStore } from "@/store/tasksStore"
 import type { FileEntry } from "@/types"
 
-const STEPS = ["选择文件", "验证结果", "确认上传"] as const
+const STEPS = ["Select Files", "Validation", "Confirm Upload"] as const
 
 function Stepper({ step }: { step: number }) {
   return (
@@ -96,7 +96,7 @@ export function CreateTaskPage() {
   function handleRescan() {
     const scanned = generateScannedFiles(source)
     setFiles(scanned)
-    toast.info("已重新扫描文件夹")
+    toast.info("Folder re-scanned")
   }
 
   function handleConfirm() {
@@ -106,8 +106,9 @@ export function CreateTaskPage() {
       source,
       files: accepted,
     })
-    toast.success("任务已创建，正在后台上传", {
-      description: "你可以关闭页面或继续创建其他任务，上传不受影响。",
+    toast.success("Task created, uploading in the background", {
+      description:
+        "You can close the page or create other tasks — the upload won't be affected.",
     })
     navigate(`/tasks/${id}`)
   }
@@ -123,12 +124,12 @@ export function CreateTaskPage() {
         >
           <Link to="/">
             <ArrowLeftIcon data-icon="inline-start" />
-            返回总览
+            Back to Tasks
           </Link>
         </Button>
         <div className="flex flex-wrap items-center justify-between gap-4">
           <h1 className="font-display text-2xl font-bold tracking-tight">
-            创建测量任务
+            Create Measurement Task
           </h1>
           <Stepper step={step} />
         </div>
@@ -143,13 +144,13 @@ export function CreateTaskPage() {
           <Card>
             <CardContent className="flex flex-col gap-2">
               <Label htmlFor="task-name" className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
-                任务名称
+                Task Name
               </Label>
               <Input
                 id="task-name"
                 value={taskName}
                 onChange={(e) => setTaskName(e.target.value)}
-                placeholder="例如：磁头批次 W12A-04"
+                placeholder="e.g. Head Lot W12A-04"
                 className="font-mono"
               />
             </CardContent>
@@ -171,10 +172,10 @@ export function CreateTaskPage() {
           <div className="flex items-center justify-between">
             <Button variant="ghost" onClick={() => setStep(1)}>
               <ArrowLeftIcon data-icon="inline-start" />
-              重新选择
+              Re-select
             </Button>
             <Button disabled={!canConfirm} onClick={() => setStep(3)}>
-              下一步 · 确认上传
+              Next · Confirm Upload
             </Button>
           </div>
         </div>
@@ -190,10 +191,10 @@ export function CreateTaskPage() {
                 </div>
                 <div>
                   <p className="font-display text-lg font-semibold">
-                    {taskName.trim() || "未命名任务"}
+                    {taskName.trim() || "Untitled task"}
                   </p>
                   <p className="font-mono text-xs text-muted-foreground">
-                    确认后将开始后台异步上传与测量
+                    Confirming starts the background upload and measurement
                   </p>
                 </div>
               </div>
@@ -206,7 +207,7 @@ export function CreateTaskPage() {
                       {images.length}
                     </div>
                     <div className="font-mono text-xs text-muted-foreground">
-                      SEM 图片
+                      SEM images
                     </div>
                   </div>
                 </div>
@@ -217,15 +218,16 @@ export function CreateTaskPage() {
                       {data.length}
                     </div>
                     <div className="font-mono text-xs text-muted-foreground">
-                      数据文件
+                      data files
                     </div>
                   </div>
                 </div>
               </div>
 
               <p className="rounded-lg border border-border bg-secondary/40 px-4 py-3 font-mono text-xs leading-relaxed text-muted-foreground">
-                上传为后台异步操作：服务器接收 → 验证 → 云端归档 → 处理入库 →
-                深度学习测量。完成后将通知你查看并修正测量数据。
+                Upload runs as a background async operation: server intake →
+                validation → cloud archive → ingest → deep-learning measurement.
+                You'll be notified to review and correct the data when it's done.
               </p>
             </CardContent>
           </Card>
@@ -233,11 +235,11 @@ export function CreateTaskPage() {
           <div className="flex items-center justify-between">
             <Button variant="ghost" onClick={() => setStep(2)}>
               <ArrowLeftIcon data-icon="inline-start" />
-              上一步
+              Back
             </Button>
             <Button onClick={handleConfirm}>
               <RocketIcon data-icon="inline-start" />
-              确认上传并开始
+              Confirm &amp; Start Upload
             </Button>
           </div>
         </div>

@@ -8,6 +8,7 @@ import {
 import { cn } from "@/lib/utils"
 import { Progress } from "@/components/ui/progress"
 import { formatDateTime } from "@/lib/format"
+import { MEASURE_SCRIPT_VERSION } from "@/lib/mock"
 import type { Stage, Task } from "@/types"
 
 function StageIcon({ status }: { status: Stage["status"] }) {
@@ -76,13 +77,20 @@ export function StageTimeline({ task }: { task: Task }) {
 
             <div className={cn("flex-1 pb-6", last && "pb-0")}>
               <div className="flex items-center justify-between gap-2">
-                <span
-                  className={cn(
-                    "font-medium",
-                    stage.status === "pending" && "text-muted-foreground",
-                  )}
-                >
-                  {stage.label}
+                <span className="flex items-center gap-2">
+                  <span
+                    className={cn(
+                      "font-medium",
+                      stage.status === "pending" && "text-muted-foreground",
+                    )}
+                  >
+                    {stage.label}
+                  </span>
+                  {stage.key === "measuring" ? (
+                    <span className="rounded border border-primary/30 bg-primary/10 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-primary">
+                      script {MEASURE_SCRIPT_VERSION}
+                    </span>
+                  ) : null}
                 </span>
                 {stage.finishedAt ? (
                   <span className="tabular font-mono text-xs text-muted-foreground">
@@ -117,14 +125,14 @@ export function StageTimeline({ task }: { task: Task }) {
               !reviewActive && !completed && "text-muted-foreground",
             )}
           >
-            数据修正与完成
+            Review &amp; Complete
           </span>
           <p className="font-mono text-xs text-muted-foreground">
             {completed
-              ? "测量数据已确认，任务完成"
+              ? "Measurement data confirmed, task completed"
               : reviewActive
-                ? "测量完成，等待人工查看并修正数据"
-                : "等待测量完成"}
+                ? "Measurement done, awaiting manual review and correction"
+                : "Waiting for measurement to finish"}
           </p>
         </div>
       </li>

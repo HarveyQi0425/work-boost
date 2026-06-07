@@ -13,6 +13,9 @@ export function uid(prefix = "id"): string {
   return `${prefix}_${Date.now().toString(36)}_${counter.toString(36)}`
 }
 
+/** Version of the deep-learning measurement script used for inference. */
+export const MEASURE_SCRIPT_VERSION = "v2.3.1"
+
 function rand(min: number, max: number): number {
   return min + Math.random() * (max - min)
 }
@@ -45,18 +48,18 @@ export const METRIC_MAP: Record<MetricKey, MetricDef> = METRICS.reduce(
 
 const WAFER_LOTS = ["W12A", "W12B", "W14C", "X09", "X11", "M22", "M23"]
 const IRRELEVANT = [
-  { name: "thumbs.db", note: "系统缩略图缓存，非测量数据" },
-  { name: ".DS_Store", note: "macOS 目录索引文件" },
-  { name: "readme.txt", note: "纯文本说明，无法解析为测量数据" },
-  { name: "calibration.log", note: "设备日志文件，已忽略" },
-  { name: "preview_screenshot.bmp", note: "非 SEM 原图格式（BMP），跳过" },
+  { name: "thumbs.db", note: "System thumbnail cache, not measurement data" },
+  { name: ".DS_Store", note: "macOS directory index file" },
+  { name: "readme.txt", note: "Plain text note, cannot be parsed as data" },
+  { name: "calibration.log", note: "Instrument log file, ignored" },
+  { name: "preview_screenshot.bmp", note: "Not a SEM raw format (BMP), skipped" },
 ]
 
 /** Generate a mock task name from a virtual lot id. */
 export function mockTaskName(): string {
   const lot = pick(WAFER_LOTS)
   const slot = String(Math.floor(rand(1, 25))).padStart(2, "0")
-  return `磁头批次 ${lot}-${slot}`
+  return `Head Lot ${lot}-${slot}`
 }
 
 /**
@@ -77,7 +80,7 @@ export function generateScannedFiles(source: "folder" | "files"): FileEntry[] {
       kind: "image",
       sizeKb: Math.round(rand(820, 4200)),
       status: corrupt ? "warning" : "valid",
-      message: corrupt ? "图像对比度偏低，建议复核" : undefined,
+      message: corrupt ? "Low image contrast, review recommended" : undefined,
     })
   }
 
@@ -96,7 +99,7 @@ export function generateScannedFiles(source: "folder" | "files"): FileEntry[] {
       kind: "data",
       sizeKb: Math.round(rand(8, 40)),
       status: "warning",
-      message: "缺少部分列（die_x, die_y），可继续上传",
+      message: "Missing some columns (die_x, die_y), upload still allowed",
     })
   }
 
@@ -120,11 +123,11 @@ export function generateScannedFiles(source: "folder" | "files"): FileEntry[] {
 }
 
 export const STAGE_TEMPLATE: Array<Pick<Stage, "key" | "label" | "description">> = [
-  { key: "uploadServer", label: "上传至服务器", description: "将文件传输到处理节点" },
-  { key: "validate", label: "验证文件", description: "校验图片格式与数据完整性" },
-  { key: "uploadCloud", label: "上传至云端", description: "归档原始文件到对象存储" },
-  { key: "processing", label: "处理 / 入库", description: "保存图片、转化并写入数据库" },
-  { key: "measuring", label: "深度学习测量", description: "运行测量模型并保存测量数据" },
+  { key: "uploadServer", label: "Upload to Server", description: "Transfer files to the processing node" },
+  { key: "validate", label: "Validate Files", description: "Check image formats and data integrity" },
+  { key: "uploadCloud", label: "Upload to Cloud", description: "Archive raw files to object storage" },
+  { key: "processing", label: "Process / Ingest", description: "Store images, convert and write to database" },
+  { key: "measuring", label: "Deep-Learning Measurement", description: "Run the measurement model and save results" },
 ]
 
 export function createInitialStages(): Stage[] {
@@ -137,11 +140,11 @@ export function createInitialStages(): Stage[] {
 }
 
 const STAGE_DETAIL: Record<StageKey, () => string> = {
-  uploadServer: () => `已接收 ${Math.floor(rand(8, 14))} 个文件`,
-  validate: () => "格式与校验通过",
-  uploadCloud: () => "已归档至 oss://metrohead/raw",
-  processing: () => `写入 ${Math.floor(rand(200, 900))} 条记录`,
-  measuring: () => "测量模型 v2.3 完成推理",
+  uploadServer: () => `Received ${Math.floor(rand(8, 14))} files`,
+  validate: () => "Format and integrity checks passed",
+  uploadCloud: () => "Archived to oss://metrohead/raw",
+  processing: () => `Wrote ${Math.floor(rand(200, 900))} records`,
+  measuring: () => `Measurement script ${MEASURE_SCRIPT_VERSION} finished inference`,
 }
 
 export function stageDetail(key: StageKey): string {

@@ -6,10 +6,10 @@ export function NotFoundPage() {
     <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4 text-center">
       <div className="font-display text-6xl font-bold text-primary">404</div>
       <p className="font-mono text-sm uppercase tracking-widest text-muted-foreground">
-        signal lost — 页面不存在
+        signal lost — page not found
       </p>
       <Button asChild variant="outline">
-        <Link to="/">返回任务总览</Link>
+        <Link to="/">Back to Tasks</Link>
       </Button>
     </div>
   )

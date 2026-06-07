@@ -41,7 +41,7 @@ import { MeasurementTable } from "@/components/measurement-table"
 import { useTasksStore } from "@/store/tasksStore"
 import { overallProgress } from "@/lib/status"
 import { formatDateTime } from "@/lib/format"
-import { METRICS, isWithinSpec } from "@/lib/mock"
+import { MEASURE_SCRIPT_VERSION, METRICS, isWithinSpec } from "@/lib/mock"
 import { NotFoundPage } from "@/pages/not-found-page"
 
 export function TaskDetailPage() {
@@ -84,7 +84,9 @@ export function TaskDetailPage() {
     if (!task) return
     completeTask(task.id)
     setConfirmOpen(false)
-    toast.success("任务已完成", { description: "测量数据已确认并归档。" })
+    toast.success("Task completed", {
+      description: "Measurement data confirmed and archived.",
+    })
   }
 
   return (
@@ -98,7 +100,7 @@ export function TaskDetailPage() {
         >
           <Link to="/">
             <ArrowLeftIcon data-icon="inline-start" />
-            返回总览
+            Back to Tasks
           </Link>
         </Button>
 
@@ -111,8 +113,8 @@ export function TaskDetailPage() {
               <StatusBadge status={task.status} />
             </div>
             <p className="mt-1 font-mono text-xs text-muted-foreground">
-              创建于 {formatDateTime(task.createdAt)} ·{" "}
-              {task.source === "folder" ? "文件夹上传" : "逐个上传"}
+              Created {formatDateTime(task.createdAt)} ·{" "}
+              {task.source === "folder" ? "Folder upload" : "Individual upload"}
             </p>
           </div>
 
@@ -128,12 +130,12 @@ export function TaskDetailPage() {
                   variant="destructive"
                   onClick={() => {
                     deleteTask(task.id)
-                    toast.success("任务已删除")
+                    toast.success("Task deleted")
                     navigate("/")
                   }}
                 >
                   <Trash2Icon data-icon="inline-start" />
-                  删除任务
+                  Delete Task
                 </DropdownMenuItem>
               </DropdownMenuGroup>
             </DropdownMenuContent>
@@ -143,7 +145,7 @@ export function TaskDetailPage() {
         <Card className="border-border/70 bg-card/60">
           <CardContent className="flex flex-col gap-2 py-1">
             <div className="flex items-center justify-between font-mono text-xs">
-              <span className="text-muted-foreground">整体进度</span>
+              <span className="text-muted-foreground">Overall progress</span>
               <span className="tabular text-foreground">{progress}%</span>
             </div>
             <Progress value={progress} />
@@ -154,9 +156,13 @@ export function TaskDetailPage() {
       {isReview ? (
         <Alert className="border-amber-500/40 bg-amber-500/5">
           <FlagTriangleRightIcon className="text-amber-400" />
-          <AlertTitle className="text-amber-300">测量完成，等待修正</AlertTitle>
+          <AlertTitle className="text-amber-300">
+            Measurement complete, awaiting review
+          </AlertTitle>
           <AlertDescription>
-            模型已生成测量数据。请复核（尤其标记为低置信度的行），修正后确认并完成任务。
+            The model has generated measurement data. Please review (especially
+            rows flagged as low confidence), correct as needed, then confirm and
+            complete the task.
           </AlertDescription>
         </Alert>
       ) : null}
@@ -164,7 +170,7 @@ export function TaskDetailPage() {
       <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
         <Card>
           <CardHeader>
-            <CardTitle className="font-display">处理流水线</CardTitle>
+            <CardTitle className="font-display">Processing Pipeline</CardTitle>
           </CardHeader>
           <CardContent>
             <StageTimeline task={task} />
@@ -173,7 +179,7 @@ export function TaskDetailPage() {
 
         <Card>
           <CardHeader>
-            <CardTitle className="font-display">文件清单</CardTitle>
+            <CardTitle className="font-display">File Manifest</CardTitle>
           </CardHeader>
           <CardContent className="flex flex-col gap-4">
             <div className="grid grid-cols-2 gap-3">
@@ -184,7 +190,7 @@ export function TaskDetailPage() {
                     {imageCount}
                   </div>
                   <div className="font-mono text-[11px] text-muted-foreground">
-                    图片
+                    images
                   </div>
                 </div>
               </div>
@@ -195,7 +201,7 @@ export function TaskDetailPage() {
                     {dataCount}
                   </div>
                   <div className="font-mono text-[11px] text-muted-foreground">
-                    数据
+                    data
                   </div>
                 </div>
               </div>
@@ -228,11 +234,16 @@ export function TaskDetailPage() {
         <Card>
           <CardHeader className="flex-row items-center justify-between gap-3 space-y-0">
             <div>
-              <CardTitle className="font-display">测量数据</CardTitle>
+              <CardTitle className="flex items-center gap-2 font-display">
+                Measurement Data
+                <span className="rounded border border-primary/30 bg-primary/10 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-primary">
+                  script {MEASURE_SCRIPT_VERSION}
+                </span>
+              </CardTitle>
               <p className="mt-1 font-mono text-xs text-muted-foreground">
-                {task.measurements.length} 条记录 · {summary.unreviewed} 条待复核 ·{" "}
+                {task.measurements.length} rows · {summary.unreviewed} pending review ·{" "}
                 <span className={summary.outOfSpec > 0 ? "text-destructive" : ""}>
-                  {summary.outOfSpec} 项超规格
+                  {summary.outOfSpec} out of spec
                 </span>
               </p>
             </div>
@@ -241,23 +252,23 @@ export function TaskDetailPage() {
                 <Button
                   variant="outline"
                   onClick={() =>
-                    toast.success("已保存修正", {
-                      description: "测量数据已实时保存到本地。",
+                    toast.success("Corrections saved", {
+                      description: "Measurement data is saved locally in real time.",
                     })
                   }
                 >
                   <SaveIcon data-icon="inline-start" />
-                  保存修正
+                  Save Corrections
                 </Button>
                 <Button onClick={() => setConfirmOpen(true)}>
                   <ClipboardCheckIcon data-icon="inline-start" />
-                  完成任务
+                  Complete Task
                 </Button>
               </div>
             ) : (
               <div className="flex items-center gap-1.5 font-mono text-xs text-emerald-400">
                 <CheckCircle2Icon className="size-4" />
-                已确认完成
+                Confirmed
               </div>
             )}
           </CardHeader>
@@ -280,20 +291,20 @@ export function TaskDetailPage() {
       <Dialog open={confirmOpen} onOpenChange={setConfirmOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>完成任务</DialogTitle>
+            <DialogTitle>Complete Task</DialogTitle>
             <DialogDescription>
               {summary.unreviewed > 0
-                ? `仍有 ${summary.unreviewed} 条记录未确认复核。确认后将一并标记为已确认并完成任务。`
-                : "所有记录已复核。确认完成该测量任务？"}
+                ? `${summary.unreviewed} row(s) are still unreviewed. Confirming will mark them all as confirmed and complete the task.`
+                : "All rows have been reviewed. Complete this measurement task?"}
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
             <DialogClose asChild>
-              <Button variant="outline">取消</Button>
+              <Button variant="outline">Cancel</Button>
             </DialogClose>
             <Button onClick={handleComplete}>
               <CheckCircle2Icon data-icon="inline-start" />
-              确认完成
+              Confirm &amp; Complete
             </Button>
           </DialogFooter>
         </DialogContent>

@@ -44,17 +44,17 @@ export function FileDropzone({
 
       <div className="relative">
         <p className="font-display text-lg font-semibold">
-          {scanning ? "正在扫描文件夹…" : "拖拽文件夹到此处，或选择上传方式"}
+          {scanning ? "Scanning folder…" : "Drag a folder here, or choose how to upload"}
         </p>
         <p className="mt-1 font-mono text-xs text-muted-foreground">
-          支持 SEM 图片（.tif / .png）与测量数据（.xlsx / .csv），无关文件将被自动识别
+          Supports SEM images (.tif / .png) and measurement data (.xlsx / .csv); irrelevant files are detected automatically
         </p>
       </div>
 
       <div className="relative flex flex-wrap items-center justify-center gap-3">
         <Button disabled={scanning} onClick={() => onPick("folder")}>
           <FolderUpIcon data-icon="inline-start" />
-          选择文件夹
+          Select Folder
         </Button>
         <Button
           variant="outline"
@@ -62,7 +62,7 @@ export function FileDropzone({
           onClick={() => onPick("files")}
         >
           <ImageUpIcon data-icon="inline-start" />
-          逐个上传文件
+          Upload Files
         </Button>
       </div>
     </div>

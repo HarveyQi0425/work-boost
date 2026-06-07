@@ -80,9 +80,9 @@ function TaskRow({ task }: { task: Task }) {
                 ) : (
                   <FileImageIcon className="size-3.5" />
                 )}
-                {imageCount} 张图片
+                {imageCount} images
               </span>
-              <span>{task.files.length} 个文件</span>
+              <span>{task.files.length} files</span>
               <span>{formatRelativeTime(task.createdAt)}</span>
             </div>
           </div>
@@ -93,10 +93,10 @@ function TaskRow({ task }: { task: Task }) {
           <div className="flex items-center justify-between font-mono text-xs">
             <span className="text-muted-foreground">
               {task.status === "completed"
-                ? "测量已确认完成"
+                ? "Measurement confirmed"
                 : task.status === "review"
-                  ? `待修正 · 已确认 ${reviewed}/${task.measurements.length}`
-                  : (stageLabel ?? "等待中")}
+                  ? `Review · confirmed ${reviewed}/${task.measurements.length}`
+                  : (stageLabel ?? "Queued")}
             </span>
             <span className="tabular text-foreground">{progress}%</span>
           </div>
@@ -129,27 +129,27 @@ export function TaskListPage() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="font-display text-2xl font-bold tracking-tight">
-            任务总览
+            Tasks
           </h1>
           <p className="mt-1 flex items-center gap-2 font-mono text-sm text-muted-foreground">
             <GaugeIcon className="size-4" />
-            磁头 SEM 图片批量测量与数据修正
+            Batch SEM measurement and data correction for magnetic heads
           </p>
         </div>
         <Button asChild>
           <Link to="/tasks/new">
             <PlusIcon data-icon="inline-start" />
-            创建任务
+            New Task
           </Link>
         </Button>
       </div>
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <StatCard label="全部任务" value={stats.total} accent="text-foreground" />
-        <StatCard label="运行中" value={stats.active} accent="text-primary" />
-        <StatCard label="待修正" value={stats.review} accent="text-amber-400" />
+        <StatCard label="Total" value={stats.total} accent="text-foreground" />
+        <StatCard label="Running" value={stats.active} accent="text-primary" />
+        <StatCard label="Review" value={stats.review} accent="text-amber-400" />
         <StatCard
-          label="已完成"
+          label="Completed"
           value={stats.completed}
           accent="text-emerald-400"
         />
@@ -162,15 +162,15 @@ export function TaskListPage() {
               <FolderUpIcon className="size-6 text-muted-foreground" />
             </div>
             <div>
-              <p className="font-display text-lg font-semibold">暂无任务</p>
+              <p className="font-display text-lg font-semibold">No tasks yet</p>
               <p className="mt-1 font-mono text-sm text-muted-foreground">
-                上传 SEM 图片与 Excel 数据，开始第一次测量
+                Upload SEM images and Excel data to start your first measurement
               </p>
             </div>
             <Button asChild>
               <Link to="/tasks/new">
                 <PlusIcon data-icon="inline-start" />
-                创建任务
+                New Task
               </Link>
             </Button>
           </CardContent>

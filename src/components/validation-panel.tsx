@@ -18,15 +18,15 @@ import type { FileEntry, FileStatus } from "@/types"
 
 const STATUS_BADGE: Record<FileStatus, { label: string; className: string }> = {
   valid: {
-    label: "通过",
+    label: "OK",
     className: "border-emerald-500/40 bg-emerald-500/10 text-emerald-400",
   },
   warning: {
-    label: "警告",
+    label: "Warning",
     className: "border-amber-500/40 bg-amber-500/10 text-amber-400",
   },
   invalid: {
-    label: "无效",
+    label: "Invalid",
     className: "border-destructive/50 bg-destructive/10 text-destructive",
   },
 }
@@ -95,7 +95,7 @@ function FileItem({
                 <RotateCwIcon className="size-4" />
               </Button>
             </TooltipTrigger>
-            <TooltipContent>重新上传该文件</TooltipContent>
+            <TooltipContent>Re-upload this file</TooltipContent>
           </Tooltip>
         ) : null}
         <Tooltip>
@@ -109,7 +109,7 @@ function FileItem({
               <Trash2Icon className="size-4" />
             </Button>
           </TooltipTrigger>
-          <TooltipContent>移除</TooltipContent>
+          <TooltipContent>Remove</TooltipContent>
         </Tooltip>
       </div>
     </div>
@@ -172,27 +172,27 @@ export function ValidationPanel({
         <div className="flex items-center gap-4 font-mono text-sm">
           <span className="flex items-center gap-1.5">
             <ImageIcon className="size-4 text-primary" />
-            <span className="tabular">{images.length}</span> 图片
+            <span className="tabular">{images.length}</span> images
           </span>
           <Separator orientation="vertical" className="h-4" />
           <span className="flex items-center gap-1.5">
             <FileSpreadsheetIcon className="size-4 text-primary" />
-            <span className="tabular">{data.length}</span> 数据
+            <span className="tabular">{data.length}</span> data
           </span>
           <Separator orientation="vertical" className="h-4" />
           <span className="flex items-center gap-1.5 text-muted-foreground">
             <CircleAlertIcon className="size-4" />
-            <span className="tabular">{rejected.length}</span> 已忽略
+            <span className="tabular">{rejected.length}</span> ignored
           </span>
         </div>
         <Button variant="outline" size="sm" onClick={onRescan}>
           <RefreshCwIcon data-icon="inline-start" />
-          重新上传文件夹
+          Re-scan Folder
         </Button>
       </div>
 
       <div className="flex flex-col gap-5">
-        <Group title="可上传 · SEM 图片" count={images.length} tone="primary">
+        <Group title="Uploadable · SEM Images" count={images.length} tone="primary">
           {images.map((f) => (
             <FileItem
               key={f.id}
@@ -203,7 +203,7 @@ export function ValidationPanel({
           ))}
         </Group>
 
-        <Group title="可上传 · 测量数据" count={data.length} tone="primary">
+        <Group title="Uploadable · Measurement Data" count={data.length} tone="primary">
           {data.map((f) => (
             <FileItem
               key={f.id}
@@ -214,7 +214,7 @@ export function ValidationPanel({
           ))}
         </Group>
 
-        <Group title="无关 / 无效文件" count={rejected.length} tone="muted">
+        <Group title="Irrelevant / Invalid Files" count={rejected.length} tone="muted">
           {rejected.map((f) => (
             <FileItem
               key={f.id}
@@ -228,7 +228,7 @@ export function ValidationPanel({
 
       {uploadable === 0 ? (
         <p className="rounded-lg border border-destructive/40 bg-destructive/5 px-4 py-3 font-mono text-sm text-destructive">
-          没有可上传的有效文件，请重新选择。
+          No valid files to upload. Please re-select.
         </p>
       ) : null}
     </div>

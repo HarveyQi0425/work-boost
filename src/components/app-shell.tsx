@@ -8,8 +8,8 @@ import { useTasksStore } from "@/store/tasksStore"
 import { isPipelineActive } from "@/lib/status"
 
 const NAV = [
-  { to: "/", label: "任务总览", icon: LayersIcon, end: true },
-  { to: "/tasks/new", label: "创建任务", icon: PlusIcon, end: false },
+  { to: "/", label: "Tasks", icon: LayersIcon, end: true },
+  { to: "/tasks/new", label: "New Task", icon: PlusIcon, end: false },
 ]
 
 function useClock() {
@@ -82,11 +82,11 @@ export function AppShell() {
 
         <div className="mt-auto flex flex-col gap-3 border-t border-border px-5 py-5">
           <div className="flex items-center justify-between text-xs">
-            <span className="text-muted-foreground">运行中</span>
+            <span className="text-muted-foreground">Running</span>
             <span className="tabular font-mono text-primary">{activeCount}</span>
           </div>
           <div className="flex items-center justify-between text-xs">
-            <span className="text-muted-foreground">待修正</span>
+            <span className="text-muted-foreground">Awaiting review</span>
             <span className="tabular font-mono text-chart-3">{reviewCount}</span>
           </div>
           <div className="mt-1 flex items-center gap-2 rounded-md border border-border bg-card/60 px-3 py-2">
@@ -95,10 +95,10 @@ export function AppShell() {
               <span className="relative inline-flex size-2 rounded-full bg-emerald-400" />
             </span>
             <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
-              系统在线
+              system online
             </span>
             <span className="tabular ml-auto font-mono text-[11px] text-muted-foreground">
-              {clock.toLocaleTimeString("zh-CN", { hour12: false })}
+              {clock.toLocaleTimeString("en-US", { hour12: false })}
             </span>
           </div>
         </div>
@@ -120,7 +120,7 @@ export function AppShell() {
             onClick={() => navigate("/tasks/new")}
           >
             <PlusIcon data-icon="inline-start" />
-            创建任务
+            New Task
           </Button>
         </header>
 
